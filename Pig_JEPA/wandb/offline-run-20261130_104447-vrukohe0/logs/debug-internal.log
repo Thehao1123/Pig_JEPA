@@ -1,0 +1,14 @@
+{"time":"2026-11-30T10:44:47.564192766+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.6","symlink path":"/data2/ZhengZhihao/Dseq-JEPA/JEPA_improved_v3_Copy/wandb/offline-run-20261130_104447-vrukohe0/logs/debug-core.log"}
+{"time":"2026-11-30T10:44:47.675072894+08:00","level":"INFO","msg":"created new stream","id":"vrukohe0"}
+{"time":"2026-11-30T10:44:47.675189454+08:00","level":"INFO","msg":"stream: started","id":"vrukohe0"}
+{"time":"2026-11-30T10:44:47.675232162+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"vrukohe0"}
+{"time":"2026-11-30T10:44:47.675410524+08:00","level":"INFO","msg":"sender: started","stream_id":"vrukohe0"}
+{"time":"2026-11-30T10:44:47.675201166+08:00","level":"INFO","msg":"handler: started","stream_id":"vrukohe0"}
+{"time":"2026-11-30T10:44:47.679711391+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-11-30T10:44:49.812366497+08:00","level":"INFO","msg":"stream: closing","id":"vrukohe0"}
+{"time":"2026-11-30T10:44:49.812591814+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-11-30T10:44:49.813133017+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-11-30T10:44:49.813499166+08:00","level":"INFO","msg":"handler: closed","stream_id":"vrukohe0"}
+{"time":"2026-11-30T10:44:49.813539313+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"vrukohe0"}
+{"time":"2026-11-30T10:44:49.813559372+08:00","level":"INFO","msg":"sender: closed","stream_id":"vrukohe0"}
+{"time":"2026-11-30T10:44:49.813667407+08:00","level":"INFO","msg":"stream: closed","id":"vrukohe0"}

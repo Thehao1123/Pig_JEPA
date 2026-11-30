@@ -1,0 +1,7 @@
+{"time":"2026-10-24T22:28:45.477284603+08:00","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpu69sms6c/port-13088.txt","pid":13088,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false}
+{"time":"2026-10-24T22:28:45.480354567+08:00","level":"INFO","msg":"Will exit if parent process dies.","ppid":13088}
+{"time":"2026-10-24T22:28:45.480337143+08:00","level":"INFO","msg":"server is running","addr":{"IP":"127.0.0.1","Port":43867,"Zone":""}}
+{"time":"2026-10-24T22:28:45.660086127+08:00","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"127.0.0.1:39118"}
+{"time":"2026-10-24T22:28:45.667093707+08:00","level":"INFO","msg":"handleInformInit: received","streamId":"91rp77ti","id":"127.0.0.1:39118"}
+{"time":"2026-10-24T22:28:45.777606848+08:00","level":"INFO","msg":"handleInformInit: stream started","streamId":"91rp77ti","id":"127.0.0.1:39118"}
+{"time":"2026-10-24T22:37:44.660135768+08:00","level":"INFO","msg":"Parent process exited, terminating service process."}

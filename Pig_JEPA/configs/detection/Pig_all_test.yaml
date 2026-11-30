@@ -1,0 +1,67 @@
+eval_only: true
+
+data:
+  root_path: ./data
+  image_folder: Pig_all
+  dataset_name: coco
+  train_split: train2017
+  eval_split: test2017
+  num_classes: 7
+  batch_size_per_replica: 1
+  eval_batch_size_per_replica: 1
+  num_workers: 0
+  pin_memory: False
+
+detection:
+  img_size: 1024
+  fpn_channels: 256
+
+opt:
+  epochs: 1
+  name: adamw
+  clip_grad: 0.0
+  weight_decay: 0.1
+  lr:
+    auto_lr_scaling: False
+    base_lr: 1.0e-04
+    base_lr_batch_size: 16
+    warmup_epochs: 1
+    start_lr: 0.0
+    final_lr: 0.0
+    backbone_lr_scale: 1.0
+  use_bfloat16: True
+  bias_decay: False
+  norm_decay: False
+  global_seed: 0
+
+framework:
+  name: detection
+
+model:
+  pretrained_weights: logs/pretrain_pigjepa_vitb16_pig_unlabeled/checkpoints/pigjepa_vit_base_latest.pth
+  model_name: vit_base
+  patch_size: 16
+  crop_size: 224
+  use_masked_vit: True
+  use_class_token: True
+  out_layers: [3, 5, 7, 11]
+  drop_path_rate: 0.1
+  window_size: 14
+  use_checkpoint: True
+  freeze_backbone: False
+
+resume:
+  resume_path: logs/pig_all_pigjepa_vitb16_100_100%tag/checkpoints/coco_maskrcnn_best.pth
+
+logging:
+  log_dir: logs/test/pig_all_eval
+  log_step_freq: 200
+  use_tensorboard: False
+  use_csv: False
+  log_stdout: True
+  ckpt:
+    save_best: False
+    save_latest: False
+  eval:
+    eval_epoch_freq: 1
+    max_dets: 100

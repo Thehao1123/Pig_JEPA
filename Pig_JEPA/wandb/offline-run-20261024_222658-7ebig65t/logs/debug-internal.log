@@ -1,0 +1,14 @@
+{"time":"2026-10-24T22:26:58.465485855+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.6","symlink path":"/data2/ZhengZhihao/JEPA_improved_v3_Copy/wandb/offline-run-20261024_222658-7ebig65t/logs/debug-core.log"}
+{"time":"2026-10-24T22:26:58.573977705+08:00","level":"INFO","msg":"created new stream","id":"7ebig65t"}
+{"time":"2026-10-24T22:26:58.574107729+08:00","level":"INFO","msg":"stream: started","id":"7ebig65t"}
+{"time":"2026-10-24T22:26:58.57411426+08:00","level":"INFO","msg":"handler: started","stream_id":"7ebig65t"}
+{"time":"2026-10-24T22:26:58.57423779+08:00","level":"INFO","msg":"sender: started","stream_id":"7ebig65t"}
+{"time":"2026-10-24T22:26:58.574346182+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"7ebig65t"}
+{"time":"2026-10-24T22:26:58.581862813+08:00","level":"INFO","msg":"Starting system monitor"}
+{"time":"2026-10-24T22:28:19.942044833+08:00","level":"INFO","msg":"stream: closing","id":"7ebig65t"}
+{"time":"2026-10-24T22:28:19.94211904+08:00","level":"INFO","msg":"Stopping system monitor"}
+{"time":"2026-10-24T22:28:19.942581164+08:00","level":"INFO","msg":"Stopped system monitor"}
+{"time":"2026-10-24T22:28:19.942866715+08:00","level":"INFO","msg":"handler: closed","stream_id":"7ebig65t"}
+{"time":"2026-10-24T22:28:19.942895149+08:00","level":"INFO","msg":"writer: Close: closed","stream_id":"7ebig65t"}
+{"time":"2026-10-24T22:28:19.942928392+08:00","level":"INFO","msg":"sender: closed","stream_id":"7ebig65t"}
+{"time":"2026-10-24T22:28:19.943089163+08:00","level":"INFO","msg":"stream: closed","id":"7ebig65t"}

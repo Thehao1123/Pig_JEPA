@@ -1,0 +1,13 @@
+{"time":"2026-11-30T10:44:47.407011898+08:00","level":"INFO","msg":"main: starting server","port-filename":"/tmp/tmpfg7vueyp/port-943239.txt","pid":943239,"log-level":0,"disable-analytics":false,"shutdown-on-parent-exit":false}
+{"time":"2026-11-30T10:44:47.414829009+08:00","level":"INFO","msg":"Will exit if parent process dies.","ppid":943239}
+{"time":"2026-11-30T10:44:47.414964247+08:00","level":"INFO","msg":"server is running","addr":{"IP":"127.0.0.1","Port":40865,"Zone":""}}
+{"time":"2026-11-30T10:44:47.554503102+08:00","level":"INFO","msg":"connection: ManageConnectionData: new connection created","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:47.563561328+08:00","level":"INFO","msg":"handleInformInit: received","streamId":"vrukohe0","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:47.675282752+08:00","level":"INFO","msg":"handleInformInit: stream started","streamId":"vrukohe0","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:49.812065879+08:00","level":"INFO","msg":"handleInformTeardown: server teardown initiated","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:49.812127185+08:00","level":"INFO","msg":"connection: closing","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:49.812131897+08:00","level":"INFO","msg":"server is shutting down"}
+{"time":"2026-11-30T10:44:49.812218725+08:00","level":"INFO","msg":"connection: closed successfully","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:49.813795687+08:00","level":"INFO","msg":"handleInformTeardown: server shutdown complete","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:49.813809969+08:00","level":"INFO","msg":"connection: ManageConnectionData: connection closed","id":"127.0.0.1:50340"}
+{"time":"2026-11-30T10:44:49.813815071+08:00","level":"INFO","msg":"server is closed"}

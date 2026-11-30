@@ -1,0 +1,134 @@
+data:
+  root_path: /path/to/data
+  image_folder: Pig_all/train2017
+  dataset_name: unlabeled_images
+  batch_size_per_replica: 64
+  num_workers: 8
+  pin_memory: true
+  augmentation:
+    crop_size: 224
+    crop_scale:
+    - 0.5
+    - 1.0
+    use_gaussian_blur: true
+    use_horizontal_flip: true
+    use_color_distortion: true
+    color_jitter_strength: 0.2
+mask:
+  mask_type: multiblock
+  patch_size: 16
+  num_enc_masks: 1
+  num_pred_masks: 4
+  aspect_ratio:
+  - 0.75
+  - 1.5
+  enc_mask_scale:
+  - 0.85
+  - 1.0
+  pred_mask_scale:
+  - 0.15
+  - 0.2
+  min_keep: 10
+  allow_overlap: false
+  ratio:
+  - 0.6
+  - 0.6
+opt:
+  epochs: 300
+  name: adamw
+  ipe_scale: 1.0
+  clip_grad: 1.0
+  wd_start: 0.04
+  wd_end: 0.4
+  lr_start: 2.0e-05
+  lr_warmup: 0.0002
+  lr_warmup_epochs: 10
+  lr_end: 1.0e-05
+  fix_lr_thres: -1
+  fix_wd_thres: -1
+  fix_lr_strategy: const
+  fix_wd_strategy: const
+  all_gather: false
+  use_bfloat16: true
+  bias_decay: false
+  norm_decay: false
+  global_seed: 0
+framework:
+  name: pigjepa
+  random_jepa_floor: 0.2
+  cosine_loss_weight: 0.15
+  dense_geometry:
+    multiscale_weight: 0.0
+    pool_factors:
+    - 2
+    - 4
+    local_geometry_weight: 0.0
+    context_relation_weight: 0.0
+    warmup_ratio: 0.15
+  model:
+    name: vit_base
+    emb_dim: 768
+    pred_depth: 6
+    pred_emb_dim: 768
+    ema_start: 0.996
+    ema_end: 1.0
+    use_stop: false
+    stop_var: 0.0
+    drop_path_rate: 0.0
+    learned_pos_emb: false
+    include_mask_token: true
+    use_projector: false
+    use_class_token: true
+  attention:
+    depth: 10
+    feature_depths:
+    - 3
+    - 7
+    - 10
+    feature_depth_weights:
+    - 0.2
+    - 0.3
+    - 0.5
+    strategy: semantic_structural
+    alpha: 0.12
+    pool_window_size: 3
+    region_num: 5
+    semantic_weight: 0.62
+    structural_weight: 0.38
+    seed_diversity_weight: 0.35
+    feature_affinity_weight: 0.4
+    spatial_affinity_weight: 0.35
+    priority_affinity_weight: 0.25
+    spatial_sigma: 0.32
+    curriculum_enabled: true
+    difficulty_start: 0.15
+    difficulty_end: 0.75
+    curriculum_strength: 1.0
+    curriculum_importance_weight: 0.25
+  lambda:
+    lambda_start: 0.0
+    lambda_end: 1.0
+resume:
+  resume_path: null
+logging:
+  log_dir: logs/ablation_pig_A1_semantic_structural/
+  log_step_freq: 50
+  use_tensorboard: true
+  use_csv: true
+  log_stdout: true
+  ckpt:
+    save_latest: true
+    ckpt_epoch_freq: 25
+    save_best: false
+  wandb:
+    use_wandb: false
+    project_name: Pig-JEPA
+    entity: null
+    run_name: pig_A1_semantic_structural
+  eval:
+    eval_strategy: none
+    eval_epoch_freq: 25
+  vis:
+    vis_epoch_freq: 50
+    num_samples: 16
+    vis_strategy: xx

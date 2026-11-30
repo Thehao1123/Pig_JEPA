@@ -1,0 +1,7 @@
+{"time":"2026-10-24T22:28:45.667717224+08:00","level":"INFO","msg":"stream: starting","core version":"0.19.6","symlink path":"/data2/ZhengZhihao/JEPA_improved_v3_Copy/wandb/offline-run-20261024_222845-91rp77ti/logs/debug-core.log"}
+{"time":"2026-10-24T22:28:45.777522939+08:00","level":"INFO","msg":"created new stream","id":"91rp77ti"}
+{"time":"2026-10-24T22:28:45.777584667+08:00","level":"INFO","msg":"stream: started","id":"91rp77ti"}
+{"time":"2026-10-24T22:28:45.777696606+08:00","level":"INFO","msg":"writer: Do: started","stream_id":"91rp77ti"}
+{"time":"2026-10-24T22:28:45.777777046+08:00","level":"INFO","msg":"handler: started","stream_id":"91rp77ti"}
+{"time":"2026-10-24T22:28:45.777742564+08:00","level":"INFO","msg":"sender: started","stream_id":"91rp77ti"}
+{"time":"2026-10-24T22:28:45.782385325+08:00","level":"INFO","msg":"Starting system monitor"}

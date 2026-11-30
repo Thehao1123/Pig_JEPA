@@ -1,0 +1,82 @@
+# Pig behavior Mask R-CNN transfer from domain-specific Pig-JEPA pre-training.
+data:
+  root_path: /data2/ZhengZhihao/Dseq-JEPA/DSeq-JEPA-main/data
+  image_folder: Pig_all
+  dataset_name: coco
+  train_split: train2017
+  eval_split: val2017
+  num_classes: 7
+  # Change only this field for the label-efficiency study: 1.0, .5, .2, .1, .05, .01
+  label_fraction: 1.0
+  subset_seed: 0
+  subset_strategy: class_balanced_nested
+  # Oversample images containing rare behaviours during low-label fine-tuning.
+  repeat_factor_threshold: 0.1
+  color_jitter_strength: 0.2
+  batch_size_per_replica: 4
+  eval_batch_size_per_replica: 2
+  num_workers: 4
+  pin_memory: true
+
+detection:
+  img_size: 1024
+  train_min_sizes: [640, 768, 896, 1024]
+  fpn_channels: 256
+
+opt:
+  epochs: 100
+  name: adamw
+  clip_grad: 1.0
+  weight_decay: 0.1
+  lr:
+    auto_lr_scaling: false
+    base_lr: 1.0e-04
+    base_lr_batch_size: 16
+    warmup_epochs: 2
+    start_lr: 0.0
+    final_lr: 1.0e-06
+    # Fine-tune the domain-pretrained encoder conservatively instead of freezing it.
+    backbone_lr_scale: 0.2
+  use_bfloat16: true
+  bias_decay: false
+  norm_decay: false
+  global_seed: 0
+
+framework:
+  name: detection
+
+model:
+  # Use the Pig-JEPA checkpoint. build_pretrained_encoder loads target_encoder.
+  pretrained_weights: logs/pretrain_pigjepa_vitb16_pig_unlabeled/checkpoints/pigjepa_vit_base_latest.pth
+  model_name: vit_base
+  patch_size: 16
+  crop_size: 224
+  use_masked_vit: true
+  use_class_token: true
+  out_layers: [3, 5, 7, 11]
+  drop_path_rate: 0.1
+  window_size: 14
+  use_checkpoint: true
+  freeze_backbone: false
+  strict_load: true
+
+resume:
+  resume_path: null
+
+logging:
+  log_dir: logs/Pig_pretrained_v3_100%/
+  log_step_freq: 50
+  use_tensorboard: true
+  use_csv: true
+  log_stdout: true
+  ckpt:
+    save_latest: true
+    save_best: true
+  wandb:
+    use_wandb: false
+    project_name: Pig-JEPA
+    entity: null
+    run_name: pig_V3_domainpretrain_100%
+  eval:
+    eval_epoch_freq: 5
+    max_dets: 100
